@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<scheme version="2.0" title="P06 — Crédito a sellers | MLOps" description="Workflow de validação temporal. Requer microdados pseudonimizados e rótulos maduros conforme contrato-dados-p06.csv.">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="3.36.2" position="(0.0, 120.0)" />
+    <node id="1" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="3.36.2" position="(190.0, 120.0)" />
+    <node id="2" name="Impute" qualified_name="Orange.widgets.data.owimpute.OWImpute" project_name="Orange3" version="3.36.2" position="(390.0, 120.0)" />
+    <node id="3" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="3.36.2" position="(580.0, 120.0)" />
+    <node id="4" name="Constant" qualified_name="Orange.widgets.model.owconstant.OWConstant" project_name="Orange3" version="3.36.2" position="(580.0, 330.0)" />
+    <node id="5" name="Logistic Regression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="3.36.2" position="(580.0, 420.0)" />
+    <node id="6" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="3.36.2" position="(580.0, 510.0)" />
+    <node id="7" name="Gradient Boosting" qualified_name="Orange.widgets.model.owgradientboosting.OWGradientBoosting" project_name="Orange3" version="3.36.2" position="(580.0, 600.0)" />
+    <node id="8" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="3.36.2" position="(810.0, 300.0)" />
+    <node id="9" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="3.36.2" position="(1030.0, 260.0)" />
+    <node id="10" name="ROC Analysis" qualified_name="Orange.widgets.evaluate.owrocanalysis.OWROCAnalysis" project_name="Orange3" version="3.36.2" position="(1030.0, 400.0)" />
+    <node id="11" name="Save Model" qualified_name="Orange.widgets.model.owsavemodel.OWSaveModel" project_name="Orange3" version="3.36.2" position="(810.0, 510.0)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="2" source_node_id="2" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="3" source_node_id="3" sink_node_id="8" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="4" source_node_id="4" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="5" source_node_id="5" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="6" source_node_id="6" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="7" source_node_id="7" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="8" source_node_id="8" sink_node_id="9" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" />
+    <link id="9" source_node_id="8" sink_node_id="10" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" />
+    <link id="10" source_node_id="3" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="11" source_node_id="5" sink_node_id="11" source_channel="Model" sink_channel="Model" enabled="true" />
+  </links>
+  <annotations>
+    <text id="0" rect="(0.0, 0.0, 1180.0, 70.0)" text="P06 Crédito a sellers — carregar microdados pseudonimizados e com rótulos maduros. Separar TREINO e TESTE por tempo fora do Orange: últimos 3–6 meses ficam fora do treino. Não executar com a série agregada de monitoramento." type="text/plain" font-family="Helvetica" font-size="14" />
+    <text id="1" rect="(560.0, 710.0, 620.0, 70.0)" text="Promoção: AUC fora do tempo ≥0,75; sem piora de calibração; PSI ≤0,25; análise regional aprovada. O modelo salvo entra primeiro em modo sombra e exige aprovação humana." type="text/plain" font-family="Helvetica" font-size="13" />
+  </annotations>
+  <thumbnail />
+  <node_properties>
+    <properties node_id="0" format="literal">{'recent_paths': [], 'source': 0, 'sheet': ''}</properties>
+    <properties node_id="1" format="literal">{'domain_role_hints': {}, 'output_features': [], 'output_class': ['default_30d'], 'output_metas': ['decision_date', 'seller_id', 'estado', 'decisao_atual']}</properties>
+    <properties node_id="2" format="literal">{'autocommit': True}</properties>
+    <properties node_id="3" format="literal">{'storedsettings': {}}</properties>
+    <properties node_id="8" format="literal">{'n_folds': 5, 'shuffle': True, 'stratified': True}</properties>
+    <properties node_id="11" format="literal">{'filename': 'p06_logistic_recalibrada_v1.pkcls'}</properties>
+  </node_properties>
+</scheme>
